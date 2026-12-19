@@ -1,0 +1,4 @@
+'TwoBox.feasibleIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBox.untaggedForbiddenIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBox.smallChainNoFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoBox.taggedFarGapFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]

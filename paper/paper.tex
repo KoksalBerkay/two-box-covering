@@ -1,0 +1,153 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\addtolength{\textheight}{0.38in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Lower bounds for two-box covering]{A sharp planar lower bound for exact min--max two-box covering}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\hypersetup{pdftitle={A sharp planar lower bound for exact min--max two-box covering},pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+\subjclass[2020]{68U05, 68Q25, 52C45}
+\begin{document}
+\begin{abstract}
+Given a finite point set, cover it by two axis-aligned boxes while minimizing the larger box volume. I prove an \(\Omega(N\log N)\) lower bound for this problem in the deterministic algebraic computation-tree model, in every fixed dimension at least two. In the plane this matches the known upper bound. The reduction forces opposite corners into different boxes and encodes the gaps of a real input vector as forbidden ranges of rectangle widths. A tagged version produces distinct points even when input coordinates coincide, so a connected-component argument applies to the point-set problem itself. The same construction gives lower bounds for other elementary symmetric functions of the side lengths.
+\end{abstract}
+\maketitle
+
+\section{Problem and result}
+The input is a set of distinct points represented by their real coordinates. The two closed axis-aligned boxes may overlap, and the objective for volume is the larger of the two individual volumes. Bespamyatnikh and Segal asked for lower bounds for min--max two-box covering in their 2000 paper~\cite[Section 5]{BS}. Arkin, Barequet and Mitchell repeated the question in 2006~\cite[Section 2]{ABM}. Segal~\cite[Theorem 3]{Segal} proved the planar perimeter lower bound by a maximum-gap reduction. Arkin, Barequet and Mitchell~\cite[Proposition 1]{ABM} also gave a lower bound for the sum objective. The question addressed here is the exact maximum objective for area and its higher-dimensional analogues.
+
+For \(1\le j\le d\) let \(e_j(w_1,\ldots,w_d)\) be the sum of the products of the lengths over all \(j\)-element coordinate sets. For a box, \(e_d\) is volume and \(e_{d-1}\) is half the surface area when \(d\ge3\).
+
+\begin{theorem}\label{main}
+Fix \(d\ge2\) and \(2\le j\le d\). Deciding whether \(N\) distinct points in \(\mathbb R^d\) can be covered by two axis-aligned boxes, each with \(e_j\) at most a given threshold, requires \(\Omega(N\log N)\) time in the deterministic algebraic computation-tree model. For \(d=j=2\), exact optimization takes \(\Theta(N\log N)\) in that model.
+\end{theorem}
+
+The computation tree uses arithmetic operations and sign tests on real inputs, with unit cost per operation or test. The bound is worst-case and deterministic. An exact optimizer would also solve the decision problem, by computing the two scores and comparing their maximum to the threshold. The upper bound for planar area follows from the \(O(N\log N+N^{d-1})\) algorithm for monotone scores of Bespamyatnikh and Segal~\cite[Theorem 4.3]{BS}.
+
+\section{Forcing the two widths}
+I give a planar construction that also works for the normalized planar score
+\begin{equation}\label{score}
+ wh+b(w+h)+c,\qquad 0\le b,c\le 1/1000 .
+\end{equation}
+Set \(Q=9/25\). Given a positive width \(w\), the height permitted by the score bound is at most
+\[
+ H(w)=\frac{Q-c-bw}{w+b}.
+\]
+For widths in \([1/2,3/4]\), this function lies strictly between zero and one. It is strictly decreasing, and its formula is symmetric in width and height in the sense that \(h=H(w)\) implies \(w=H(h)\) whenever both are positive. The following inequalities will ensure that width restrictions on the two boxes interact as required.
+\[
+ H(13/20)> 55/100,\qquad H(3/4)>47/100,
+ \qquad 1-H(13/20)>Q.
+\]
+The lower estimates follow by setting both parameters to \(1/1000\), and the last follows from \(H(13/20)\le Q/(13/20)=36/65\). Each parameter can only reduce the allowed height.
+
+Take \(u_1,\ldots,u_n\in(0,1)\), \(n\ge2\), and add labels for \(u_0=0\) and \(u_{n+1}=1\). No sorting is needed to construct the points. Define
+\[
+ \begin{gathered}
+ \delta=\frac{2}{2n+1},\quad \tau=\tfrac12(1/n-\delta),\\
+ a(v)=11/20+v/10,\quad Z(v)=18/25+v/100.
+ \end{gathered}
+\]
+For each label \(i=0,\ldots,n+1\), put \(\theta_i=i\tau/(n+2)\) and set
+\[
+ \ell_i=a(u_i),\quad r_i=a(u_i+\delta),\quad
+ \zeta_i=Z(u_i+\theta_i),\quad
+ \eta_i=Z(u_i-\delta+\theta_i).
+\]
+The points in the reduction are the four anchors
+\[
+ (0,0),\quad (1,1),\quad (a(\delta/2),0),\quad (0,H(13/20))
+\]
+and the two families
+\begin{equation}\label{point}
+ A_i=(1-\zeta_i,H(\ell_i)),\qquad B_i=(r_i,1-H(\eta_i)).
+\end{equation}
+Since \(\delta\le 2/5\) and \(0\le\theta_i<\tau\le1/20\), we have
+\[
+ 11/20\le\ell_i\le13/20,\quad 11/20<r_i\le69/100,
+ \qquad 7/10<\zeta_i,\eta_i<3/4.
+\]
+All points lie in the unit square and are distinct. Within either family one coordinate identifies \(u_i\), since \(H\) and \(a\) are strictly monotone. The other distinguishes labels with identical inputs. The \(A_i\) have first coordinate below \(0.3\); the \(B_i\) have first coordinate above \(a(\delta/2)\); neither family lies on an axis or contains \((1,1)\).
+
+Every feasible cover can be clipped to the unit square because the score is monotone in the side lengths. The first two anchors force rectangles of the forms \([0,w]\times[0,h]\) and \([1-z,1]\times[1-h',1]\), since containing both has score at least \(1\). If the northeast box took the third anchor it would require height \(1\) and width \(1-a(\delta/2)>Q\). Taking the fourth would require width \(1\) and height \(1-H(13/20)>Q\). So the southwest width \(w\) satisfies
+\begin{equation}\label{band}
+ a(\delta/2)\le w\le a(1)=13/20.
+\end{equation}
+Conversely, each width in that band gives a southwest rectangle containing both additional anchors when its height is expanded to \(H(w)\). This box covers \(A_i\) exactly when \(w\le\ell_i\), and \(B_i\) exactly when \(w\ge r_i\): \(1-\zeta_i<w\), and \(1-H(\eta_i)<H(w)\) since \(\eta_i<3/4\) and \(H(3/4)+H(13/20)>1\).
+
+Write \(z\) for the northeast width. To cover a missed \(A_i\), it needs \(z\ge\zeta_i\) and height at least \(1-H(\ell_i)\). Its allowable widths form the interval
+\[
+ [\zeta_i,\min\{1,H(1-H(\ell_i))\}],
+\]
+which contains \(3/4\). The last assertion follows from \(\zeta_i<3/4\) and \(H(3/4)+H(\ell_i)>1\). A missed \(B_j\) requires
+\[
+ 1-r_j\le z\le\eta_j,
+\]
+an interval containing \(1/2\). The width bound follows by symmetry of the score~\eqref{score}, since the required northeast height is at least \(H(\eta_j)\). Also \(1-r_j<1/2<\eta_j\). The same-family intervals cannot conflict. A cross pair conflicts exactly when \(\zeta_i>\eta_j\), since the other ordering of endpoints is excluded by the common points \(1/2,3/4\). In a finite family of intervals, pairwise compatibility implies common intersection because the largest lower endpoint is at most the smallest upper endpoint. More specifically, a compatible family has a common width in \([1/2,3/4]\): take the maximum of \(1/2\) and all active \(A\)-interval lower endpoints, or \(1/2\) if none is active. This width meets every active constraint, and height \(H(z)\) gives the northeast rectangle. Thus a width \(w\) in~\eqref{band} is feasible precisely when it belongs to none of the open intervals
+\begin{equation}\label{clash}
+ (\ell_i,r_j)\qquad\text{with}\qquad u_j+\theta_j<u_i+\theta_i+\delta .
+\end{equation}
+Every interval \((\ell_i,r_i)\) appears in~\eqref{clash}.
+
+\section{The gap test and lower bound}
+For the following reasoning only, sort the \(u_i\), including the endpoints.
+\begin{lemma}\label{gaps}
+If every successive gap is smaller than \(\delta\), there is no cover of score at most \(Q\). If any successive gap is at least \(\delta+\tau\), such a cover exists.
+\end{lemma}
+\begin{proof}
+In the first case the own open intervals \((\ell_i,r_i)\) overlap in order, and their union covers the width band~\eqref{band}, including its endpoints. For the second case let \(v\) be the right endpoint of such a gap, and test \(w=a(v)\), which is inside the band. If \(w\in(\ell_i,r_j)\), then \(u_i<v\) and \(u_j+\delta>v\). The first implies \(u_i\) is at or to the left of the other endpoint; the second implies \(u_j\ge v\), because the gap has length at least \(\delta\). Thus \(u_j-u_i\ge\delta+\tau\), contradicting the strict inequality in~\eqref{clash} because the tags lie in \([0,\tau)\).
+\end{proof}
+
+The tags provide a distinct geometric input even when the input numbers repeat. With zero tags the forbidden union is exactly the union of the own intervals: if \(w\) is in a cross interval and outside \((\ell_i,r_i)\), then \(w\ge r_i>\ell_j\) and it lies in \((\ell_j,r_j)\). Thus the untagged version is an exact maximum-gap test, but may repeat points. The tagged construction gives the two implications of Lemma~\ref{gaps}; these suffice for the connected-component bound.
+
+Every strict ordering of the \(n\) inputs has a no-cover vector, by assigning equally spaced coordinates in its order: all gaps are \(1/(n+1)<\delta\). At a repeated coordinate there are at most \(n\) nonzero gaps, so one has length at least \(1/n>\delta+\tau\). Repetitions are therefore excluded from the no-cover set, but the induced geometric input still consists of distinct points there. The order cannot change on a connected component of the no-cover set. Thus it has at least \(n!\) components in \((0,1)^n\). Define the no-cover set to exclude points outside \((0,1)^n\). A decision tree for its membership first tests the cube, computes the \(2n+8\) distinct points in \(O(n)\) arithmetic operations, and reverses the answer of the covering tree. If the latter has height \(T(2n+8)\), the composed tree has height \(T(2n+8)+O(n)\). Ben-Or's component theorem~\cite[Theorem 4]{BenOr} bounds this height below by \(c_1\log(n!)-c_2n\) for positive absolute constants \(c_1,c_2\). Hence \(T(2n+8)=\Omega(n\log n)\). Taking \(b=c=0\) proves the planar lower bound in Theorem~\ref{main}.
+
+\section{The higher-dimensional lift}
+Let \(k=d-2>0\), let \(\lambda=1/[1000(k+1)]\), and choose an integer \(m\) with \(m+1=8k\). Use all points of \(P\times\{0,\lambda/m,\ldots,\lambda\}^k\), where \(P\) is the planar set. Put \(D_j=\binom{k}{j-2}\lambda^{j-2}\) and use threshold \(D_jQ\). Clipping to the product bounding box is harmless. If a box misses some extra-coordinate grid tuple, the other one must cover the entire planar set at that tuple. Thus its first two widths are both \(1\). If its remaining widths are \(\lambda t_1,\ldots,\lambda t_k\), \(0\le t_i\le1\), then its score is at least \(D_j\prod_i t_i\), since the monomials with both planar widths are the sum of \(j-2\) distinct extra fractions, each at least the product of all fractions. In each extra coordinate an interval of length \(\lambda t_i\) contains at most \(\min\{m+1,\lfloor mt_i\rfloor+1\}\) grid positions. Dividing by \(m+1\) bounds the fraction in that coordinate by \(\min\{1,t_i+1/(m+1)\}\). Consequently the box with both planar widths equal to one covers at most a fraction
+\[
+ \prod_i \min\{1,t_i+1/(m+1)\}
+ \le Q+k/(m+1)<1/2
+\]
+of the extra grid. The product increases by at most \(1/(m+1)\) when one factor is replaced by its capped value, since all other factors are at most one. Here \(Q+k/(m+1)=9/25+1/8=97/200<1/2\). If both boxes miss a tuple, both would have planar widths \(1,1\) and together cover less than the grid. If just one misses a tuple, the other has planar widths \(1,1\) and all extra widths \(\lambda\), which exceeds the cap. Thus both boxes span the extra grid.
+
+With these full extra widths, the normalized score is \(e_j/D_j=wh+b(w+h)+c\), obtained by grouping monomials with two, one or zero planar lengths. Here
+\[
+ b=\lambda \frac{\binom{k}{j-1}}{\binom{k}{j-2}},\qquad
+ c=\lambda^2 \frac{\binom{k}{j}}{\binom{k}{j-2}},
+\]
+with out-of-range binomial coefficients zero. These parameters belong to \([0,1/1000]\), by bounding each consecutive nonzero binomial ratio by \(k\). Construct \(P\) with exactly these parameters. Planar covers extend to the full grid at the same normalized score. Conversely, any feasible cover of the product spans the extra grid in both boxes and projects to a feasible planar cover. Thus the same component argument applies with \(N=(2n+8)(m+1)^k\), a constant multiple of the planar count for fixed dimension.
+
+For arbitrary sufficiently large input sizes, use the largest constructed size not exceeding the desired size and add the remaining points along the segment from the origin to \((a(\delta/2),0,\ldots,0)\), strictly between those endpoints. The origin box must contain that whole segment, since the planar anchors force it after the lift as well. These additional distinct points leave feasibility unchanged and take a bounded number of arithmetic operations for fixed dimension. This proves the lower bound for every sufficiently large \(N\).
+
+\section*{Reproducibility and scope}
+The Lean source proves the order-theoretic implications for finite interval families under explicit order, overlap and gap hypotheses: compatibility of the intervals, the exact untagged union, the small-gap obstruction, and feasibility at a tagged large gap. The coordinate realization, product lift and use of Ben-Or’s component theorem are supplied by the manuscript. The independent rational checker boxes a point set by trying tight southwest boxes and then computing the tight box on the remainder. It checks the reduction against that geometric test, including repeated input coordinates and exact gap equalities. The checker also compares planar and lifted feasibility on a finite collection of three-dimensional grids.
+
+\section*{AI Usage Declaration}
+I used GPT-6.3 Astra (OpenAI) to assist with literature search, proof development and checking, Lean and test preparation, and drafting and editing. The verification scope is stated above.
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+S. Bespamyatnikh and M. Segal,
+Covering a set of points by two axis-parallel boxes,
+\emph{Information Processing Letters} \textbf{75} (2000), 95--100.
+\href{https://doi.org/10.1016/S0020-0190(00)00093-4}{doi:10.1016/S0020-0190(00)00093-4}.
+\bibitem{ABM}
+E. M. Arkin, G. Barequet and J. S. B. Mitchell,
+Algorithms for two-box covering,
+\emph{Proceedings of SoCG} (2006), 459--467.
+\href{https://doi.org/10.1145/1137856.1137923}{doi:10.1145/1137856.1137923}.
+\bibitem{Segal}
+M. Segal, Lower bounds for covering problems,
+\emph{Journal of Mathematical Modelling and Algorithms},
+\textbf{1} (2002), 17--29. \href{https://doi.org/10.1023/A:1015670603203}{doi:10.1023/A:1015670603203}.
+\href{https://www.ee.bgu.ac.il/~segal/bound.pdf}{Author's copy}.
+\bibitem{BenOr}
+M. Ben-Or, Lower bounds for algebraic computation trees,
+\emph{Proceedings of STOC} (1983), 80--86.
+\href{https://doi.org/10.1145/800061.808735}{doi:10.1145/800061.808735}.
+\end{thebibliography}
+\end{document}

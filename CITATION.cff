@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the accompanying manuscript."
+title: "A sharp planar lower bound for exact min-max two-box covering"
+type: software
+license: CC-BY-4.0
+authors:
+  - family-names: "Denktaş"
+    given-names: "Köksal Berkay"
+    orcid: "https://orcid.org/0009-0008-9261-1007"
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "A sharp planar lower bound for exact min-max two-box covering"
+  authors:
+    - family-names: "Denktaş"
+      given-names: "Köksal Berkay"
+      orcid: "https://orcid.org/0009-0008-9261-1007"
+  year: 2026
+  doi: "10.5281/zenodo.25425752"
